@@ -90,7 +90,8 @@
   ],
   "license": "MIT",
   "privacy_policies": [
-    "https://x.ai/legal/privacy-policy"
+    "https://x.ai/legal/privacy-policy",
+    "https://x.ai/legal/data-processing-addendum"
   ],
   "compatibility": {
     "platforms": [
