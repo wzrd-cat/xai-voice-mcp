@@ -1,0 +1,40 @@
+{
+  "name": "xai-voice-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for the xAI (Grok) voice API: text to speech, speech to text and custom voices",
+  "keywords": ["mcp", "model-context-protocol", "xai", "grok", "text-to-speech", "speech-to-text", "voice"],
+  "license": "MIT",
+  "author": "wzrd-cat (https://github.com/wzrd-cat)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wzrd-cat/xai-voice-mcp.git"
+  },
+  "homepage": "https://github.com/wzrd-cat/xai-voice-mcp#readme",
+  "bugs": "https://github.com/wzrd-cat/xai-voice-mcp/issues",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "xai-voice-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "undici": "^7.30.5",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.1.2"
+  }
+}
