@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -8,12 +8,13 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { oggOpusPackets, opusPacketMs, parseWav, wordsFromChars, wrapWav } from "../dist/audio.js";
 import { describeHttpError } from "../dist/client.js";
-import { save } from "../dist/files.js";
+import { outputDir, save } from "../dist/files.js";
 import { checkSpeechTags } from "../dist/speech-tags.js";
 import { splitText } from "../dist/tts.js";
 import { startMock } from "./mock.mjs";
 
-const entry = fileURLToPath(new URL("../dist/index.js", import.meta.url));
+// scripts/bundle.sh points this at the packaged server.
+const entry = process.env.XAI_TEST_ENTRY || fileURLToPath(new URL("../dist/index.js", import.meta.url));
 const dir = mkdtempSync(path.join(tmpdir(), "xai-voice-"));
 const at = (name) => path.join(dir, name);
 let mock;
@@ -59,6 +60,26 @@ test("lists every tool and serves the docs as tool and resources", async () => {
   const { resources } = await client.listResources();
   assert.equal(resources.length, 5);
   for (const { uri } of resources) assert.ok((await client.readResource({ uri })).contents[0].text.length > 200);
+});
+
+test("the extension manifest matches the server", async () => {
+  const read = (name) => JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"));
+  const manifest = read("manifest.json");
+  const { tools } = await client.listTools();
+  assert.deepEqual(manifest.tools.map((tool) => tool.name).sort(), tools.map((tool) => tool.name).sort());
+  assert.equal(manifest.version, read("package.json").version);
+  assert.equal(manifest.version, client.getServerVersion().version);
+});
+
+test("an unfilled output folder setting falls back to the default", () => {
+  const before = process.env.XAI_OUTPUT_DIR;
+  process.env.XAI_OUTPUT_DIR = "${user_config.output_dir}";
+  try {
+    assert.equal(outputDir(), path.join(homedir(), "xai-voice"));
+  } finally {
+    if (before === undefined) delete process.env.XAI_OUTPUT_DIR;
+    else process.env.XAI_OUTPUT_DIR = before;
+  }
 });
 
 test("text_to_speech passes every option and saves the audio", async () => {

@@ -1,0 +1,121 @@
+{
+  "manifest_version": "0.3",
+  "name": "xai-voice",
+  "display_name": "xAI Voice",
+  "version": "1.0.0",
+  "description": "Text to speech, speech to text and custom voices with the xAI (Grok) voice API",
+  "long_description": "Speak text in xAI's voices with control over pauses and delivery, transcribe recordings with speaker labels, and manage cloned voices.\n\nUnofficial: not affiliated with or endorsed by xAI. You need your own API key from [console.x.ai](https://console.x.ai), and calls are billed to your xAI account. Audio and text you use with the tools are sent to xAI.",
+  "author": {
+    "name": "wzrd-cat",
+    "url": "https://github.com/wzrd-cat"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wzrd-cat/xai-voice-mcp.git"
+  },
+  "homepage": "https://github.com/wzrd-cat/xai-voice-mcp",
+  "documentation": "https://github.com/wzrd-cat/xai-voice-mcp#readme",
+  "support": "https://github.com/wzrd-cat/xai-voice-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js"
+      ],
+      "env": {
+        "XAI_API_KEY": "${user_config.api_key}",
+        "XAI_OUTPUT_DIR": "${user_config.output_dir}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "text_to_speech",
+      "description": "Speak text in an xAI voice and save the audio"
+    },
+    {
+      "name": "speech_to_text",
+      "description": "Transcribe an audio or video file, or a URL"
+    },
+    {
+      "name": "speech_to_text_stream",
+      "description": "Transcribe a file through the real-time endpoint"
+    },
+    {
+      "name": "list_voices",
+      "description": "List built-in voices"
+    },
+    {
+      "name": "get_voice",
+      "description": "Get a built-in voice"
+    },
+    {
+      "name": "list_custom_voices",
+      "description": "List cloned voices"
+    },
+    {
+      "name": "get_custom_voice",
+      "description": "Get a cloned voice"
+    },
+    {
+      "name": "create_custom_voice",
+      "description": "Clone a voice from a recording"
+    },
+    {
+      "name": "update_custom_voice",
+      "description": "Edit a cloned voice's labels"
+    },
+    {
+      "name": "delete_custom_voice",
+      "description": "Delete a cloned voice"
+    },
+    {
+      "name": "download_custom_voice_audio",
+      "description": "Save the recording a voice was cloned from"
+    },
+    {
+      "name": "get_voice_docs",
+      "description": "Read how to use the voice tools"
+    }
+  ],
+  "keywords": [
+    "xai",
+    "grok",
+    "text-to-speech",
+    "speech-to-text",
+    "voice"
+  ],
+  "license": "MIT",
+  "privacy_policies": [
+    "https://x.ai/legal/privacy-policy"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.18.1"
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "xAI API key",
+      "description": "Create one at https://console.x.ai",
+      "sensitive": true,
+      "required": true
+    },
+    "output_dir": {
+      "type": "directory",
+      "title": "Audio folder",
+      "description": "Where audio is saved when no path is given",
+      "default": "${HOME}/xai-voice",
+      "required": false
+    }
+  }
+}

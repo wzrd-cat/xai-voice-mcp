@@ -7,7 +7,15 @@ Lets an AI assistant use the xAI (Grok) voice API: text to speech, speech to tex
 
 This is an unofficial project, not affiliated with or endorsed by xAI. API calls are billed to your own xAI account.
 
-## Setup
+## Install in the Claude app
+
+1. Download **[xai-voice.mcpb](https://github.com/wzrd-cat/xai-voice-mcp/releases/latest/download/xai-voice.mcpb)**.
+2. Double-click it, or drag it into **Settings → Extensions** in the Claude desktop app.
+3. Click **Install** and paste your API key from [console.x.ai](https://console.x.ai).
+
+The extension is not signed, so the app may warn you before installing. It is [built on GitHub](.github/workflows/release.yml) from this repository.
+
+## Install in Claude Code or another MCP client
 
 You need Node 20.18.1 or newer and an API key from [console.x.ai](https://console.x.ai).
 
@@ -94,6 +102,8 @@ Live speech-to-speech conversations, their client tokens, and phone numbers and 
 ## Development
 
 `npm test` builds the server and runs it against a mock of the xAI API, so it needs no key and costs nothing.
+
+`npm run bundle` builds `xai-voice.mcpb` and runs the same tests against the packaged server. Pushing a tag such as `v1.0.0` that matches the version in `package.json` publishes it as a release.
 
 ## License
 

@@ -5,7 +5,9 @@ import { homedir } from "node:os";
 import path from "node:path";
 
 export function outputDir(): string {
-  return resolvePath(process.env.XAI_OUTPUT_DIR || "~/xai-voice", homedir());
+  const configured = process.env.XAI_OUTPUT_DIR;
+  // An app may pass its placeholder through unfilled when the optional folder setting is empty.
+  return resolvePath(!configured || configured.startsWith("${") ? "~/xai-voice" : configured, homedir());
 }
 
 /** Expand ~ and resolve relative paths against `base`. */
